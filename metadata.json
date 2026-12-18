@@ -1,0 +1,6 @@
+{
+  "name": "Noctis — Alarma & Sueño PWA",
+  "description": "PWA minimalista en negro y blanco mate para gestionar alarmas, importar o crear sonidos con IA, programar notificaciones push y analizar tu sueño semanal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
