@@ -218,16 +218,17 @@ export default function App() {
     if (typeof window === 'undefined' || !('Notification' in window)) return;
     if (Notification.permission !== 'granted') return;
 
+    const iconUrl = `${import.meta.env.BASE_URL}pwa-192x192.png`;
     try {
       const reg = await navigator.serviceWorker?.getRegistration();
       if (reg && 'showNotification' in reg) {
         await reg.showNotification(title, {
           body,
-          icon: '/pwa-192x192.png',
-          badge: '/pwa-192x192.png',
+          icon: iconUrl,
+          badge: iconUrl,
         });
       } else {
-        new Notification(title, { body, icon: '/pwa-192x192.png' });
+        new Notification(title, { body, icon: iconUrl });
       }
     } catch {
       // Fallback already shown via in-app toast

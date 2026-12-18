@@ -128,6 +128,13 @@ export const SoundStudioView: React.FC<SoundStudioViewProps> = ({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ prompt: trimmed, mood, durationSec: aiDurationSec }),
       });
+      const contentType = response.headers.get('content-type') ?? '';
+      if (!contentType.includes('application/json')) {
+        throw new Error(
+          'El generador IA requiere el servidor Node activo (en GitHub Pages estático siguen disponibles los 18 sonidos base e importación local).'
+        );
+      }
+
       const data = await response.json();
       if (!response.ok) {
         throw new Error(data.error || 'No se pudo generar el sonido.');
