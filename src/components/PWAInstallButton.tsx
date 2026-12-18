@@ -12,6 +12,9 @@ export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = fa
     return null;
   }
 
+  const isPrivatePreviewUrl =
+    typeof window !== 'undefined' && window.location.hostname.startsWith('ais-dev-');
+
   const handleCopyUrl = async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
@@ -60,28 +63,41 @@ export const PWAInstallButton: React.FC<{ compact?: boolean }> = ({ compact = fa
             </div>
 
             <div className="mt-4 space-y-4 text-sm text-neutral-600 dark:text-neutral-300">
-              <div className="rounded-xl border border-neutral-200 bg-white p-3.5 dark:border-neutral-800 dark:bg-[#1B1B1F]">
-                <p className="text-xs font-semibold text-neutral-900 dark:text-white">Android (Chrome / Edge)</p>
-                <p className="mt-1 text-xs leading-relaxed">
-                  Abre el enlace de la app en Chrome, pulsa el menú <strong>⋮</strong> arriba a la derecha y selecciona <strong>Instalar aplicación</strong> o <strong>Añadir a pantalla de inicio</strong>.
-                </p>
-              </div>
+              {isPrivatePreviewUrl && (
+                <div className="rounded-xl border border-neutral-300 bg-neutral-100 p-3.5 dark:border-neutral-700 dark:bg-[#222227]">
+                  <p className="text-xs font-semibold text-neutral-900 dark:text-white">
+                    Importante antes de abrir en móvil
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed">
+                    El enlace de vista previa del editor es privado. Pulsa <strong>Publicar</strong> (o <strong>Compartir</strong>) en AI Studio para obtener el enlace real accesible desde tu teléfono.
+                  </p>
+                </div>
+              )}
 
               <div className="rounded-xl border border-neutral-200 bg-white p-3.5 dark:border-neutral-800 dark:bg-[#1B1B1F]">
                 <p className="text-xs font-semibold text-neutral-900 dark:text-white">iPhone / iPad (Safari)</p>
                 <p className="mt-1 text-xs leading-relaxed">
-                  Abre el enlace en Safari, pulsa el botón <strong>Compartir</strong> abajo y elige <strong>Añadir a pantalla de inicio</strong>.
+                  Abre el enlace publicado directamente en <strong>Safari</strong> (no desde WhatsApp/Instagram), pulsa <strong>Compartir</strong> abajo y elige <strong>Añadir a pantalla de inicio</strong>.
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={() => void handleCopyUrl()}
-                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-white px-4 text-xs font-medium text-neutral-900 transition hover:bg-neutral-100 dark:border-neutral-700 dark:bg-[#1C1C20] dark:text-white dark:hover:bg-neutral-800"
-              >
-                {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-                <span>{copied ? 'Enlace copiado al portapapeles' : 'Copiar enlace actual'}</span>
-              </button>
+              <div className="rounded-xl border border-neutral-200 bg-white p-3.5 dark:border-neutral-800 dark:bg-[#1B1B1F]">
+                <p className="text-xs font-semibold text-neutral-900 dark:text-white">Android (Chrome / Edge)</p>
+                <p className="mt-1 text-xs leading-relaxed">
+                  Abre el enlace publicado en Chrome, pulsa el menú <strong>⋮</strong> arriba a la derecha y selecciona <strong>Instalar aplicación</strong>.
+                </p>
+              </div>
+
+              {!isPrivatePreviewUrl && (
+                <button
+                  type="button"
+                  onClick={() => void handleCopyUrl()}
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-neutral-300 bg-white px-4 text-xs font-medium text-neutral-900 transition hover:bg-neutral-100 dark:border-neutral-700 dark:bg-[#1C1C20] dark:text-white dark:hover:bg-neutral-800"
+                >
+                  {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+                  <span>{copied ? 'Enlace copiado al portapapeles' : 'Copiar enlace publicado'}</span>
+                </button>
+              )}
             </div>
 
             <button
